@@ -8,7 +8,7 @@ node {
     }
     
     stage('Build') {
-        sh './gradlew clean build -Pversion=$BUILD_NUMBER --profile --configuration-cache --build-cache'
+        sh './gradlew build --profile --configuration-cache --build-cache'
     }
 
     stage('Run') {
@@ -16,7 +16,7 @@ node {
     }
 
     stage('Code coverage') {
-        sh './gradlew jacocoTestReport -Pversion=$BUILD_NUMBER'
+        sh './gradlew jacocoTestReport --configuration-cache --build-cache'
 	
         recordCoverage tools: [
             [parser: 'JACOCO', pattern: '**/build/reports/jacoco/test/jacocoTestReport.xml'] 
@@ -25,7 +25,7 @@ node {
 
     stage('Sonar') {
         withSonarQubeEnv() {
-            sh './gradlew sonar -Dsonar.projectKey=AdventofCode2023 -Pversion=$BUILD_NUMBER'
+            sh './gradlew sonar -Dsonar.projectKey=AdventofCode2023 --configuration-cache --build-cache'
         }
     }
 }
